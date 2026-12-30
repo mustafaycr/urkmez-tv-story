@@ -7,7 +7,9 @@ A={'gazeteciler':dict(logo=(325,1412,620,1572),esik=135,kay=[(100,0),(60,0),(150
 'berat':dict(logo=(325,1412,620,1572),esik=120,kay=[(95,-14),(-90,14),(150,-24),(190,-30),(60,-60)],deniz=[[(228,1298),(600,1302),(760,1330),(941,1352),(860,1385),(700,1420),(560,1470),(335,1490),(320,1450),(240,1440)]],haric=[],fener=[(162,185,62),(84,420,72),(131,1340,120)],isik=(1262,1300,440),gunes=(575,1243,34),dal=[(70,760,150,260),(260,1105,90,80)],yaprak=5,yildiz=1,flas=None),
 'sarilma':dict(logo=(325,1408,620,1572),esik=125,kay=[(110,6),(-115,-6),(160,8),(-165,-9),(215,11),(-215,-11)],deniz=[[(42,1032),(470,1032),(430,1090),(360,1150),(330,1230),(240,1262),(42,1300)],[(748,1050),(900,1072),(930,1098),(820,1140),(780,1100)]],haric=[],fener=[],isik=(990,1025,740),gunes=(243,984,46),dal=[(130,230,190,330)],yaprak=7,yildiz=0,flas=None),
 'sevgililer':dict(logo=None,deniz=[[(-10,1214),(640,1214),(860,1238),(700,1268),(540,1302),(380,1338),(250,1368),(185,1405),(195,1450),(110,1490),(-10,1535)]],haric=[],fener=[],isik=(1165,1212,450),gunes=(340,1169,46),dal=[(110,250,190,270),(330,90,130,110)],yaprak=8,yildiz=0,flas=None),
-'ramazan':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[(245,835,70),(72,1040,62)],isik=(0,1,940),gunes=(760,1117,30),dal=[(180,180,250,220),(360,880,100,200),(885,1000,85,180),(540,1190,120,80)],yaprak=7,yer=(75,262),cocuk=1,yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
+'ramazan':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[(245,835,70),(72,1040,62)],isik=(0,1,940),gunes=(760,1117,30),dal=[(180,180,250,220),(360,880,100,200),(885,1000,85,180),(540,1190,120,80)],yaprak=7,yer=(75,262),cocuk=1,yildiz=0,flas=None),
+'kadinlar':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[],isik=(0,1,940),gunes=(520,1150,70),dal=[(170,160,190,175),(60,650,100,160),(280,1075,190,105),(880,1130,100,120)],yaprak=7,yer=(62,158),yildiz=0,flas=None),
+'canakkale':dict(logo=None,deniz=[[(-10,954),(170,954),(290,985),(346,1030),(344,1070),(296,1130),(196,1212),(80,1292),(-10,1332)]],haric=[],fener=[],isik=(0,1,940),gunes=(83,882,34),dal=[(-300,-300,1,1)],bayrak=1,yaprak=0,yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
 a=cv2.imread(f'{D}kaynak/{ad}.png')
 if A.get('cocuk'):import cocuk;a=cocuk.hazirla()
 if ad=='berat':   # 'Rahmetin' kelimesinde silik çıkan a harfi
@@ -51,11 +53,17 @@ def yaprak(n,k):   # düşen begonvil yaprağı
         if X0<0 or Y0<0 or X0+68>=W or Y0+68>=H:continue
         o=np.zeros((68*4,68*4),np.uint8);cv2.fillPoly(o,[((pt-(X0,Y0))*4).astype(np.int32)],255);o=cv2.GaussianBlur(cv2.resize(o,(68,68),interpolation=cv2.INTER_AREA),(0,0),.7).astype(F)[...,None]/255*.93
         gr_=np.linspace(.78,1.12,68)[:,None,None];n[Y0:Y0+68,X0:X0+68]=n[Y0:Y0+68,X0:X0+68]*(1-o)+F([140,40,222])*gr_*o
+BY=None
+if A.get('bayrak'):   # büyük bayrak + direkteki küçük bayrak; portre (x>600) tamamen sabit
+    b1=np.exp(-(((xx-190*S)/(290*S))**2+((yy-150*S)/(165*S))**2)*1.5)*np.clip((590*S-xx)/(120*S),0,1);b2=np.clip((xx-594*S)/(26*S),0,1)*np.exp(-(((xx-618*S)/(34*S))**4+((yy-1306*S)/(34*S))**4));BY=(b1,b2)
 def kare(k):
     w_=2*np.pi*k/250;sn=np.sin;amp=(1.1+5.5*der)*md
     dx=amp*(sn(yy*.16/(1+der)+5*w_)+.6*sn(xx*.017+yy*.09-4*w_));dy=(.8+2.8*der)*md*sn(yy*.13/(1+der)+xx*.012+6*w_)
     dx=dx+dal*(5*sn(2*w_+yy*.004)+2*sn(5*w_+xx*.012));dy=dy+dal*(3*sn(2*w_+1+xx*.006)+1.4*sn(3*w_+yy*.01))
+    if BY:
+        b1,b2=BY;f1=xx*.0125+yy*.006-3*w_;f2=xx*.11-9*w_;dx=dx+b1*7*sn(f1+.8)+b2*1.2*sn(f2);dy=dy+b1*13*sn(f1)+b2*4.2*sn(f2)
     n=cv2.remap(B,xx+dx,yy+dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    if BY:n*=(1+b1*.17*np.cos(f1)+b2*.2*np.cos(f2))[...,None]
     pr=sn(yy*.27/(1+der*1.1)+sn(xx*.03+3*w_)*2+7*w_)*sn(xx*.06+yy*.2-4*w_);n+=(np.clip(pr,0,1)*md*par0)[...,None]*F([16,24,40])
     for i,(h1,ic) in enumerate(HL):f=i*2.1;q=.55*sn(3*w_+f)+.3*sn(7*w_+f*2)+.15*sn(13*w_+f);n+=h1*(11+12*q)*F([.32,.72,1.15])+ic*(20*q)*F([.45,.85,1.1])
     n+=SI*(20*sn(6*w_+xx[...,None]*.05))+GU*(14+12*sn(2*w_))*F([.35,.75,1.1])
