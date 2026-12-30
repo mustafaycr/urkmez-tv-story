@@ -11,8 +11,8 @@ const TEL={'02327420060':'05057420060','02327083553':'05537083553'};
 const ONAYLI={'ÜRKMEZ|ADA':['05057420060','9/A'],'ÜRKMEZ|GÜLCE':['02327421677','107'],'ÜRKMEZ|ÜRKMEZ':['02327421704','101/A'],'ÜRKMEZ|ÇAĞLA':['02327422000','49/A'],
  'GÜMÜLDÜR|ŞANLI':['02327974363','146/C'],'ÖZDERE|DERİN':['02327974318','128/A'],'ÖZDERE|MERKEZ':['05537083553','83/J']};
 // ÖZDERE|ÜNAL: kaynaklarda iki numara var (0232 798 73 74 / 0232 798 77 45), telefonla doğrulanınca eklenecek
-// Not: 19:00 - 08:30 yazısı şablonda sabittir
 const bugun=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());
+const yarinYazi=new Intl.DateTimeFormat('tr',{timeZone:'UTC',day:'numeric',month:'long'}).format(new Date(Date.parse(bugun+'T12:00:00Z')+864e5));
 const url='https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler';
 let d;try{d=JSON.parse(test?fs.readFileSync(test,'utf8'):execFileSync('curl',['-sSf','-m','25','--retry','4','--retry-all-errors','--retry-delay','4',url],{encoding:'utf8',maxBuffer:2e7}))}catch(e){dur('Veri alınamadı: '+e.message)}
 if(!test)d=d.filter(x=>x.Tarih?.startsWith(bugun));
@@ -20,6 +20,7 @@ if(!d.length)dur('Bugüne ait nöbet verisi yok');
 const b=x=>x.Bolge.trim();
 const biz=d.filter(x=>BIZIM.includes(b(x))),sef=d.filter(x=>b(x)==='SEFERİHİSAR');
 if(biz.length!==1)dur(`Bölgede 1 yerine ${biz.length} nöbetçi var: ${biz.map(x=>x.Adi).join(', ')}`);
+for(const n of [...biz,...sef])if((n.BolgeAciklama||'').trim())dur(`${n.Adi} için özel not var: ${n.BolgeAciklama}`);
 const x=biz[0],U=s=>s.toLocaleUpperCase('tr'),boy=+x.LokasyonY;
 if(!(boy>26.8&&boy<27.3))dur('Konum bilgisi hatalı');
 const yer=boy<26.985?'ÜRKMEZ':boy<27.035?'GÜMÜLDÜR':'ÖZDERE';
@@ -44,7 +45,7 @@ const sefBilgi=s=>/^0232743\d{4}$/.test(s.Telefon)?tel(s.Telefon):e(baslik(s.Adr
 if(!sef.length||sef.length>2)dur(`Seferihisar'da ${sef.length} nöbetçi görünüyor`);
 const B='color:#fff;';
 const saat=`<div style="position:absolute;left:556px;top:1296px;width:2px;height:78px;background:#c9ccd3"></div>
-<div class=x style="left:574px;top:1291px;font:700 21px N;color:#0d1b34">NÖBET SAATİ</div><div class=x style="left:574px;top:1317px;font:700 26px N;color:#b90a10">19:00 - 08:30</div><div class=x style="left:574px;top:1352px;font:600 17px N;color:#0d1b34">(Ertesi Gün)</div>`;
+<div class=x style="left:574px;top:1291px;font:700 21px N;color:#0d1b34">GEÇERLİLİK</div><div style="left:574px;top:1317px;font:700 26px N;color:#b90a10" class="x fit" data-w=172>${yarinYazi}</div><div class=x style="left:574px;top:1352px;font:700 18px N;color:#0d1b34">saat 08:30'a kadar</div>`;
 const kutu=l=>`${saat}<div style="position:absolute;left:91px;top:1400px;width:670px;height:258px;box-sizing:border-box;border:5px solid #fff;border-radius:34px 34px 134px 34px;background:#0d1b34"></div>
 <div style="position:absolute;left:126px;top:1474px;width:108px;height:108px;border-radius:50%;background:#fff"></div>
 <svg style="position:absolute;left:153px;top:1492px" width=54 height=72 viewBox="0 0 36 48"><path fill="#0d1b34" fill-rule="evenodd" d="M18 0C8 0 0 8 0 18c0 13 18 30 18 30s18-17 18-30C36 8 28 0 18 0zm0 11a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></svg>
