@@ -63,7 +63,8 @@ const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}bod
 (async()=>{const b=await chromium.launch(),ac=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.setContent(html);await p.evaluate(()=>document.fonts.ready);return p},p=await ac();
 const k=await p.evaluate(()=>{const n=document.querySelector('.n'),c=document.querySelector('.k').getBoundingClientRect();return n.scrollWidth>n.clientWidth?'not uzun':c.bottom>1665?'kart taştı '+c.bottom:''});
 if(k){console.log('DURDU: '+k);await b.close();process.exit(1)}
-if(!VID)await p.screenshot({path:process.argv[3]});else{
+if(/\.ust\.png$/.test(process.argv[3])){ // gerçek video üstüne konacak saydam katman
+await p.evaluate(()=>{document.querySelector('.q').textContent+=' · Görüntü temsilidir'});await p.addStyleTag({content:'.sc{display:none}html,body{background:none!important}.k{background:rgba(255,255,255,.95)}body::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,30,70,.45),rgba(6,30,70,.12) 38%,transparent 55%,rgba(6,30,70,.45))}.t,.l,.q{filter:drop-shadow(0 2px 8px rgba(6,30,70,.5))}'});await p.screenshot({path:process.argv[3],omitBackground:true})}else if(!VID)await p.screenshot({path:process.argv[3]});else{
 // 5 saniyelik döngü (125 kare) çizilir, iki kez döner
 const t=fs.mkdtempSync(require('os').tmpdir()+'/hava-'),cp=require('child_process');let n=0;
 const isci=async q=>{for(let i;(i=n++)<125;){await q.evaluate(ms=>{for(const a of document.getAnimations()){a.pause();a.currentTime=ms}},i*40);await q.screenshot({path:`${t}/${String(i).padStart(3,'0')}.jpg`,type:'jpeg',quality:93})}};
