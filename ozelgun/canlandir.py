@@ -7,8 +7,9 @@ A={'gazeteciler':dict(logo=(325,1412,620,1572),esik=135,kay=[(100,0),(60,0),(150
 'berat':dict(logo=(325,1412,620,1572),esik=120,kay=[(95,-14),(-90,14),(150,-24),(190,-30),(60,-60)],deniz=[[(228,1298),(600,1302),(760,1330),(941,1352),(860,1385),(700,1420),(560,1470),(335,1490),(320,1450),(240,1440)]],haric=[],fener=[(162,185,62),(84,420,72),(131,1340,120)],isik=(1262,1300,440),gunes=(575,1243,34),dal=[(70,760,150,260),(260,1105,90,80)],yaprak=5,yildiz=1,flas=None),
 'sarilma':dict(logo=(325,1408,620,1572),esik=125,kay=[(110,6),(-115,-6),(160,8),(-165,-9),(215,11),(-215,-11)],deniz=[[(42,1032),(470,1032),(430,1090),(360,1150),(330,1230),(240,1262),(42,1300)],[(748,1050),(900,1072),(930,1098),(820,1140),(780,1100)]],haric=[],fener=[],isik=(990,1025,740),gunes=(243,984,46),dal=[(130,230,190,330)],yaprak=7,yildiz=0,flas=None),
 'sevgililer':dict(logo=None,deniz=[[(-10,1214),(640,1214),(860,1238),(700,1268),(540,1302),(380,1338),(250,1368),(185,1405),(195,1450),(110,1490),(-10,1535)]],haric=[],fener=[],isik=(1165,1212,450),gunes=(340,1169,46),dal=[(110,250,190,270),(330,90,130,110)],yaprak=8,yildiz=0,flas=None),
-'ramazan':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[(245,835,70),(72,1040,62)],isik=(0,1,940),gunes=(760,1117,30),dal=[(180,180,250,220),(360,880,100,200),(885,1000,85,180),(540,1190,120,80)],yaprak=7,yer=(75,262),yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
+'ramazan':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[(245,835,70),(72,1040,62)],isik=(0,1,940),gunes=(760,1117,30),dal=[(180,180,250,220),(360,880,100,200),(885,1000,85,180),(540,1190,120,80)],yaprak=7,yer=(75,262),cocuk=1,yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
 a=cv2.imread(f'{D}kaynak/{ad}.png')
+if A.get('cocuk'):import cocuk;a=cocuk.hazirla()
 if ad=='berat':   # 'Rahmetin' kelimesinde silik çıkan a harfi
     z=a[814:842,325:345].astype(F);zb=np.median(z.reshape(-1,3),0);kz=np.clip((z-zb).mean(2,keepdims=True)-6,0,None);a[814:842,325:345]=np.clip(z+(F([246,238,244])-z)*np.clip(kz/kz.max()*1.35,0,1),0,255).astype(np.uint8)
 h,w=a.shape[:2];S=W/w
@@ -59,6 +60,7 @@ def kare(k):
     for i,(h1,ic) in enumerate(HL):f=i*2.1;q=.55*sn(3*w_+f)+.3*sn(7*w_+f*2)+.15*sn(13*w_+f);n+=h1*(11+12*q)*F([.32,.72,1.15])+ic*(20*q)*F([.45,.85,1.1])
     n+=SI*(20*sn(6*w_+xx[...,None]*.05))+GU*(14+12*sn(2*w_))*F([.35,.75,1.1])
     for x,y_,z in yl:n[y_-4:y_+5,x-4:x+5]+=cp*(25+130*z)*(.5+.5*sn((2+int(z*5))*w_+z*40))
+    if A.get('cocuk'):cocuk.ciz(n,k)
     yaprak(n,k)
     if A['flas']:   # kamera simgesinden flaş
         X,Y=A['flas'][0]*S,A['flas'][1]*S
