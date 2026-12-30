@@ -6,12 +6,12 @@ fs.rmSync(out,{force:true}); // hata olursa eski görsel kalmasın
 const dur=m=>{console.error('DURDU: '+m);process.exit(1)};
 const BIZIM=['ÜRKMEZ','GÜMÜLDÜR-ÜRKMEZ','GÜMÜLDÜR-ÖZDERE','ÖZDERE','DOĞANBEY'];
 // Belediye verisi bazı cep numaralarının başına 0232 koyuyor
-const TEL={'02327420060':'05057420060','02327083553':'05537083553'};
+const TEL={'02327420060':'05057420060','02327083553':'05537083553',
+ '02327421704':'02327421320'}; // Ürkmez Eczanesi: sayfa sahibi Google'daki numarayı seçti (30.12.2026)
 // 30.12.2026'da başka kaynaklarla karşılaştırılan eczaneler: [telefon, kapı no]. Listede olmayan ya da değişen bilgi yayınlanmaz.
-const ONAYLI={'ÜRKMEZ|ADA':['05057420060','9/A'],'ÜRKMEZ|GÜLCE':['02327421677','107'],'ÜRKMEZ|ÇAĞLA':['02327422000','49/A'],
+const ONAYLI={'ÜRKMEZ|ADA':['05057420060','9/A'],'ÜRKMEZ|ÜRKMEZ':['02327421320','101/A'],'ÜRKMEZ|GÜLCE':['02327421677','107'],'ÜRKMEZ|ÇAĞLA':['02327422000','49/A'],
  'GÜMÜLDÜR|ŞANLI':['02327974363','146/C'],'ÖZDERE|DERİN':['02327974318','128/A'],'ÖZDERE|MERKEZ':['05537083553','83/J'],
  'ÖZDERE|ÜNAL':['02327987374','577/D']};
-// ÜRKMEZ|ÜRKMEZ (No:101/A) beklemede: belediye 0232 742 17 04, Google 0232 742 13 20; telefonla doğrulanınca eklenecek
 const bugun=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());
 const yarinYazi=new Intl.DateTimeFormat('tr',{timeZone:'UTC',day:'numeric',month:'long'}).format(new Date(Date.parse(bugun+'T12:00:00Z')+864e5));
 const url='https://openapi.izmir.bel.tr/api/ibb/nobetcieczaneler';
