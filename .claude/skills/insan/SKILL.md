@@ -58,4 +58,4 @@ Asıl sorun tek tek kelimeler değil: yapay zekâ kendine özgü, somut bilgiyi 
 
 Yapay: "Ürkmez'in eşsiz kıyılarında yer alan Lebedos, tarih boyunca sanatın önemli merkezlerinden biri olarak öne çıkmıştır."
 
-İnsan: "Ürkmez'in dibinde tiyatrocuların şehri vardı. Kısık var ya, işte orası. Adı Lebedos."
+İnsan: "Ürkmez'in dibinde tiyatrocuların şehri vardı. Adacık var ya, işte orası. O zamanki adı Lebedos."
