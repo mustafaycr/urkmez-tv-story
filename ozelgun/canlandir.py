@@ -5,24 +5,28 @@ D=os.path.dirname(os.path.abspath(__file__))+'/';ad,muz,cik=sys.argv[1:4];W,H=10
 # koordinatlar kaynak görselde. deniz: çokgenler; haric: denizin önündekiler; fener: x,y,r; dal: sallanan çiçek (x,y,rx,ry); yaprak: düşen yaprak sayısı
 A={'gazeteciler':dict(logo=(325,1412,620,1572),esik=135,kay=[(100,0),(60,0),(150,0),(200,0),(250,0),(130,8)],deniz=[[(-10,1097),(660,1097),(941,1135),(941,1172),(740,1172),(705,1205),(610,1216),(560,1214),(340,1240),(300,1140),(200,1100)]],haric=[[(0,1060),(215,1095),(335,1180),(335,1300),(0,1300)],[(480,1210),(640,1210),(640,1300),(480,1300)]],fener=[],isik=(1055,1090,420),gunes=(597,1045,40),dal=[(200,120,190,190)],yaprak=6,yildiz=0,flas=(560,215)),
 'berat':dict(logo=(325,1412,620,1572),esik=120,kay=[(95,-14),(-90,14),(150,-24),(190,-30),(60,-60)],deniz=[[(228,1298),(600,1302),(760,1330),(941,1352),(860,1385),(700,1420),(560,1470),(335,1490),(320,1450),(240,1440)]],haric=[],fener=[(162,185,62),(84,420,72),(131,1340,120)],isik=(1262,1300,440),gunes=(575,1243,34),dal=[(70,760,150,260),(260,1105,90,80)],yaprak=5,yildiz=1,flas=None),
-'sarilma':dict(logo=(325,1408,620,1572),esik=125,kay=[(110,6),(-115,-6),(160,8),(-165,-9),(215,11),(-215,-11)],deniz=[[(42,1032),(470,1032),(430,1090),(360,1150),(330,1230),(240,1262),(42,1300)],[(748,1050),(900,1072),(930,1098),(820,1140),(780,1100)]],haric=[],fener=[],isik=(990,1025,740),gunes=(243,984,46),dal=[(130,230,190,330)],yaprak=7,yildiz=0,flas=None)}[ad]
+'sarilma':dict(logo=(325,1408,620,1572),esik=125,kay=[(110,6),(-115,-6),(160,8),(-165,-9),(215,11),(-215,-11)],deniz=[[(42,1032),(470,1032),(430,1090),(360,1150),(330,1230),(240,1262),(42,1300)],[(748,1050),(900,1072),(930,1098),(820,1140),(780,1100)]],haric=[],fener=[],isik=(990,1025,740),gunes=(243,984,46),dal=[(130,230,190,330)],yaprak=7,yildiz=0,flas=None),
+'sevgililer':dict(logo=None,deniz=[[(-10,1214),(640,1214),(860,1238),(700,1268),(540,1302),(380,1338),(250,1368),(185,1405),(195,1450),(110,1490),(-10,1535)]],haric=[],fener=[],isik=(1165,1212,450),gunes=(340,1169,46),dal=[(110,250,190,270),(330,90,130,110)],yaprak=8,yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
 a=cv2.imread(f'{D}kaynak/{ad}.png')
 if ad=='berat':   # 'Rahmetin' kelimesinde silik çıkan a harfi
     z=a[814:842,325:345].astype(F);zb=np.median(z.reshape(-1,3),0);kz=np.clip((z-zb).mean(2,keepdims=True)-6,0,None);a[814:842,325:345]=np.clip(z+(F([246,238,244])-z)*np.clip(kz/kz.max()*1.35,0,1),0,255).astype(np.uint8)
 h,w=a.shape[:2];S=W/w
 # --- uydurma logoyu sil: beyaz çizgileri yandaki gerçek dokuyla doldur
-x0,y0,x1,y1=A['logo'];r=a[y0:y1,x0:x1].astype(int);m=np.zeros((h,w),np.uint8);bk=cv2.GaussianBlur(a[y0:y1,x0:x1],(0,0),22).astype(int).min(2);mn=r.min(2)
-m[y0:y1,x0:x1]=((mn>A['esik'])|((mn>bk+38)&(r.max(2)-mn<60)&(mn>70)))*255
-m[:1450,:466]=0;m[:1450,548:]=0
-nl,lb,st,_=cv2.connectedComponentsWithStats(m);[m.__setitem__(lb==i,0) for i in range(1,nl) if st[i,4]<12]
-m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)));t=cv2.inpaint(a,m,4,cv2.INPAINT_TELEA).astype(F);lo=cv2.GaussianBlur(t,(0,0),9);dol=np.zeros((h,w),bool);y=t.copy()
-for dx,dy in A['kay']:
-    M=F([[1,0,-dx],[0,1,-dy]]);sr=cv2.warpAffine(a.astype(F),M,(w,h),borderMode=cv2.BORDER_REFLECT);sm=cv2.warpAffine(m,M,(w,h),borderValue=255);u=(m>0)&(sm==0)&~dol;e=sr-cv2.GaussianBlur(sr,(0,0),9);y[u]=(lo+e)[u];dol|=u
-al=cv2.GaussianBlur(m,(0,0),1.3).astype(F)[...,None]/255;t=a*(1-al)+y*al
+t=a.astype(F)
+if A['logo']:
+    x0,y0,x1,y1=A['logo'];r=a[y0:y1,x0:x1].astype(int);m=np.zeros((h,w),np.uint8);bk=cv2.GaussianBlur(a[y0:y1,x0:x1],(0,0),22).astype(int).min(2);mn=r.min(2)
+    m[y0:y1,x0:x1]=((mn>A['esik'])|((mn>bk+38)&(r.max(2)-mn<60)&(mn>70)))*255
+    m[:1450,:466]=0;m[:1450,548:]=0
+    nl,lb,st,_=cv2.connectedComponentsWithStats(m);[m.__setitem__(lb==i,0) for i in range(1,nl) if st[i,4]<12]
+    m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)));t=cv2.inpaint(a,m,4,cv2.INPAINT_TELEA).astype(F);lo=cv2.GaussianBlur(t,(0,0),9);dol=np.zeros((h,w),bool);y=t.copy()
+    for dx,dy in A['kay']:
+        M=F([[1,0,-dx],[0,1,-dy]]);sr=cv2.warpAffine(a.astype(F),M,(w,h),borderMode=cv2.BORDER_REFLECT);sm=cv2.warpAffine(m,M,(w,h),borderValue=255);u=(m>0)&(sm==0)&~dol;e=sr-cv2.GaussianBlur(sr,(0,0),9);y[u]=(lo+e)[u];dol|=u
+    al=cv2.GaussianBlur(m,(0,0),1.3).astype(F)[...,None]/255;t=a*(1-al)+y*al
 B=cv2.resize(np.clip(t,0,255).astype(np.uint8),(W,H),interpolation=cv2.INTER_LANCZOS4);B=np.clip(B*1.35-cv2.GaussianBlur(B,(0,0),1.2).astype(F)*.35,0,255).astype(F)
 # --- gerçek logo
 lg=cv2.imread(D+'../hava/logo-beyaz.png',-1);q=np.argwhere(lg[...,3]>8);lg=lg[q[:,0].min():q[:,0].max()+1,q[:,1].min():q[:,1].max()+1];LW=370;lh=int(lg.shape[0]*LW/lg.shape[1]);lg=lg.astype(F);lg[...,:3]*=lg[...,3:]/255;lg=cv2.resize(lg,(LW,lh),interpolation=cv2.INTER_AREA)
 LK=np.zeros((H,W,4),F);ly=int(1572*S)-lh;LK[ly:ly+lh,(W-LW)//2:(W-LW)//2+LW]=lg;LA=LK[...,3:]/255;GA=cv2.GaussianBlur(LK[...,3],(0,0),9)[...,None]/255*.6
+if not A['logo']:LK[:]=0;LA=LA*0;GA=GA*0
 yy,xx=np.mgrid[0:H,0:W].astype(F);P=lambda p:(np.array(p)*S).astype(np.int32)
 # --- deniz
 md=np.zeros((H,W),np.uint8);[cv2.fillPoly(md,[P(p)],255) for p in A['deniz']];[cv2.fillPoly(md,[P(p)],0) for p in A['haric']]
