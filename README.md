@@ -1,0 +1,10 @@
+# Ürkmez.tv nöbetçi eczane story'si
+
+Her gün için nöbetçi eczane story görseli üretir.
+
+- `node eczane-story.js cikti.png`: bugünün görselini İzmir Büyükşehir Belediyesi açık verisinden üretir (Playwright gerekir).
+- `gorseller/`: paylaşılacak görseller, `YYYY-AA-GG.jpg`.
+- `sablon.png`: boş şablon. `sablon-yap.py`, `ornek-tasarim.png` dosyasından üretir.
+
+Kurallar: Betik `DURDU` derse o gün paylaşım yapılmaz. Yalnızca `ONAYLI` listesindeki eczaneler yayınlanır.
+Telefonlarda esas kaynak İzmir Eczacı Odası'dır; belediye verisi bazı cep numaralarının başına 0232 koyuyor.
