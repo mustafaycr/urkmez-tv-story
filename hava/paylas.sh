@@ -11,7 +11,9 @@ git pull -q --ff-only origin main || dur "depo güncellenemedi"
 [ "$(curl -sS -m 30 "$G/$IG?fields=username" | al username)" = urkmez.tv ] || dur "hesap urkmez.tv olarak doğrulanamadı"
 node hava/veri.js "$GUN" "$T/v.json"; node hava/story.js "$T/v.json" "$T/s.png"
 python3 -c 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=93)' "$T/s.png" "$J"
-rm -f "$M"; node hava/story.js "$T/v.json" "$M" || { rm -f "$M"; echo "UYARI: video yapılamadı, sabit resim kullanılacak"; }
+rm -f "$M"; python3 -c 'import numpy,PIL,imageio_ffmpeg' 2>/dev/null || pip install -q numpy pillow imageio-ffmpeg || true
+if node hava/story.js "$T/v.json" "$T/u.ust.png" && timeout 200 python3 hava/gercek.py "$T/v.json" "$T/u.ust.png" hava/cekim/urkmez-1.mp4 "$M"; then echo "video: gerçek drone çekimi"
+else echo "UYARI: gerçek çekimli video yapılamadı, çizim deneniyor"; rm -f "$M"; node hava/story.js "$T/v.json" "$M" || { rm -f "$M"; echo "UYARI: çizim de yapılamadı, sabit resim kullanılacak"; }; fi
 kaydet(){ git add gorseller; git diff --cached --quiet || git commit -q -m "$1
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
