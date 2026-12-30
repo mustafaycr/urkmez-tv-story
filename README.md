@@ -4,6 +4,7 @@ Her gün için nöbetçi eczane story görseli üretir.
 
 - `node eczane-story.js cikti.png`: bugünün görselini İzmir Büyükşehir Belediyesi açık verisinden üretir (Playwright gerekir).
 - `gorseller/`: paylaşılacak görseller, `YYYY-AA-GG.jpg`.
+- `video-yap.sh`: görselden 13 saniyelik müzikli video yapar. `muzik/story.m4a` bu sayfa için üretilmiş özgün müziktir.
 - `sablon.png`: boş şablon. `sablon-yap.py`, `ornek-tasarim.png` dosyasından üretir.
 
 Story her gün 18:30 civarı paylaşılır, görselde ertesi sabah 08:30 bitişi yazar.
