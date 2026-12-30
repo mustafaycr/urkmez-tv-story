@@ -1,0 +1,31 @@
+// node story.js girdi.json cikti.png  (1080x1920 haber hikâyesi)
+// girdi: {foto, konum:"50% 60%", ust:"KAYIP KEDİ", alt:"ARANIYOR!", yer, cagri}
+// ust ve alt BÜYÜK harfle, Türkçe yazılır (fırça yazıda küçük ı yok). foto bir JPEG/PNG yolu.
+const {chromium}=require('playwright'),fs=require('fs');const D=__dirname+'/';
+const o=JSON.parse(fs.readFileSync(process.argv[2])),b64=p=>fs.readFileSync(p).toString('base64');
+const e=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+for(const k of ['foto','ust','alt'])if(!o[k]){console.log('DURDU: eksik alan '+k);process.exit(1)}
+if(/[a-zçğıöşü]/.test(o.ust+o.alt)){console.log('DURDU: ust ve alt büyük harf olmalı');process.exit(1)}
+const ff=fs.readdirSync(D+'font').filter(f=>f.endsWith('.woff2')).map(f=>`@font-face{font-family:${f[0]=='k'?'K':'P'};font-weight:${f.match(/-(\d00)-/)[1]};src:url(data:font/woff2;base64,${b64(D+'font/'+f)});unicode-range:${f.includes('-ext-')?'U+0100-0130,U+0132-02AF,U+1E00-1EFF,U+20A0-20CF':'U+0000-00FF,U+0131,U+2000-206F'}}`).join('');
+// Fırça yazıda olmayan İ Ğ Ş harfleri I G S üstüne çizilir
+const nokta={'İ':['I','<svg viewBox="0 0 30 30" style="width:.17em;left:.17em;top:.13em"><ellipse cx=15 cy=15 rx=14 ry=12 transform="rotate(-18 15 15)"/></svg>'],
+'Ğ':['G','<svg viewBox="0 0 60 30" style="width:.38em;left:.25em;top:.14em"><path fill=none stroke=currentColor stroke-width=15 stroke-linecap=round d="M8 7C14 24 44 24 52 5"/></svg>'],
+'Ş':['S','<svg viewBox="0 0 40 40" style="width:.25em;left:.13em;top:1.13em"><path fill=none stroke=currentColor stroke-width=11 stroke-linecap=round d="M20 5 17 15C32 14 30 33 9 33"/></svg>']};
+const firca=t=>e(t).replace(/[İĞŞ]/g,c=>`<i>${nokta[c][0]}${nokta[c][1]}</i>`);
+const N='#0b2350',M='#0a84d0',mime=/png$/i.test(o.foto)?'png':'jpeg';
+const ray=t=>`<svg width=70 height=110 viewBox="0 0 70 110" style="flex:none"><g stroke="#ffc42e" stroke-width=10 stroke-linecap=round transform="${t}"><path d="M12 14 58 34M6 56H56M12 98 58 78"/></g></svg>`;
+const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:linear-gradient(#cfeaff,#f3faff 45%,#fff)}
+.l{position:absolute;top:130px;left:50%;transform:translateX(-50%);width:400px}
+.h{position:absolute;top:326px;left:0;right:0;height:100px;display:flex;align-items:center;justify-content:center;color:${N}}.h span{font:800 96px/1 P;letter-spacing:-1px;white-space:nowrap}
+.s{position:absolute;top:436px;left:0;right:0;height:176px;display:flex;align-items:center;justify-content:center;gap:34px;color:${M}}.s span{font:400 124px/1.4 K;white-space:nowrap}
+.s i{position:relative;font-style:normal}.s i svg{position:absolute;fill:currentColor;overflow:visible}
+.f{position:absolute;top:640px;left:90px;width:900px;height:830px;border:18px solid #fff;border-radius:44px;background:url(data:image/${mime};base64,${b64(o.foto)}) ${e(o.konum||'center')}/cover #fff;box-shadow:0 24px 60px #0b235033}
+.p{position:absolute;top:1425px;left:0;right:0;display:flex;justify-content:center}.p div{background:${N};color:#fff;border-radius:60px;padding:22px 46px 22px 38px;display:flex;gap:20px;align-items:center}.p span{font:600 46px/1 P;white-space:nowrap}
+.d{position:absolute;bottom:0;left:0}.c{position:absolute;top:1652px;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:center;color:#fff}.c span{font:600 44px/1.3 P;white-space:nowrap}</style>
+<img class=l src="data:image/png;base64,${b64(D+'logo.png')}"><div class=h><span data-w=940>${e(o.ust)}</span></div>
+<div class=s>${ray('')}<span data-w=740>${firca(o.alt)}</span>${ray('matrix(-1 0 0 1 70 0)')}</div>
+<svg class=d width=1080 height=420 viewBox="0 0 1080 420"><path fill="#8fd0f7" d="M0 90C260 0 420 150 700 80S980 30 1080 60V420H0Z"/><path fill="${M}" d="M0 140C240 60 460 200 720 130S1000 90 1080 120V420H0Z"/></svg>
+<div class=f></div>${o.yer?`<div class=p><div><svg viewBox="0 0 24 32" width=34 height=45><path fill="#ffc42e" d="M12 0C5.4 0 0 5.3 0 11.9 0 20.6 12 32 12 32s12-11.4 12-20.1C24 5.3 18.6 0 12 0Zm0 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg><span data-w=740>${e(o.yer)}</span></div></div>`:''}<div class=c><span data-w=940>${e(o.cagri)}</span></div>`;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.setContent(html);
+const u=await p.evaluate(async()=>{await document.fonts.ready;const u=[];for(const x of document.querySelectorAll('[data-w]')){let s=parseFloat(getComputedStyle(x).fontSize);const m=s*.55;while(x.offsetWidth>+x.dataset.w&&s>m)x.style.fontSize=(s-=1)+'px';if(x.offsetWidth>+x.dataset.w)u.push(x.textContent)}return u});
+if(u.length){console.log('DURDU: metin çok uzun: '+u.join(' | '));process.exitCode=1}else{await p.screenshot({path:process.argv[3]});console.log('tamam')}await b.close()})();
