@@ -9,7 +9,9 @@ A={'gazeteciler':dict(logo=(325,1412,620,1572),esik=135,kay=[(100,0),(60,0),(150
 'sevgililer':dict(logo=None,deniz=[[(-10,1214),(640,1214),(860,1238),(700,1268),(540,1302),(380,1338),(250,1368),(185,1405),(195,1450),(110,1490),(-10,1535)]],haric=[],fener=[],isik=(1165,1212,450),gunes=(340,1169,46),dal=[(110,250,190,270),(330,90,130,110)],yaprak=8,yildiz=0,flas=None),
 'ramazan':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[(245,835,70),(72,1040,62)],isik=(0,1,940),gunes=(760,1117,30),dal=[(180,180,250,220),(360,880,100,200),(885,1000,85,180),(540,1190,120,80)],yaprak=7,yer=(75,262),cocuk=1,yildiz=0,flas=None),
 'kadinlar':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[],isik=(0,1,940),gunes=(520,1150,70),dal=[(170,160,190,175),(60,650,100,160),(280,1075,190,105),(880,1130,100,120)],yaprak=7,yer=(62,158),yildiz=0,flas=None),
-'canakkale':dict(logo=None,deniz=[[(-10,954),(170,954),(290,985),(346,1030),(344,1070),(296,1130),(196,1212),(80,1292),(-10,1332)]],haric=[],fener=[],isik=(0,1,940),gunes=(83,882,34),dal=[(-300,-300,1,1)],bayrak=1,yaprak=0,yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
+'canakkale':dict(logo=None,deniz=[[(-10,954),(170,954),(290,985),(346,1030),(344,1070),(296,1130),(196,1212),(80,1292),(-10,1332)]],haric=[],fener=[],isik=(0,1,940),gunes=(83,882,34),dal=[(-300,-300,1,1)],bayrak=1,yaprak=0,yildiz=0,flas=None),
+'bayram':dict(logo=None,deniz=[[(-90,-90),(-60,-90),(-60,-60)]],haric=[],fener=[(290,662,68)],isik=(0,1,940),gunes=(568,960,30),dal=[(150,190,190,220),(400,730,75,120),(60,1220,120,220),(890,900,75,130),(165,980,70,60),(578,1255,75,60),(452,1255,38,65)],yaprak=7,yer=(75,215),yildiz=0,flas=None),
+'tip':dict(logo=None,deniz=[[(362,1093),(500,1098),(575,1116),(597,1140),(560,1178),(490,1200),(402,1222)]],haric=[[(300,1000),(362,1040),(405,1225),(300,1225)]],fener=[],isik=(0,1,940),gunes=(744,1010,34),dal=[(110,140,230,180),(150,430,60,75)],yaprak=6,yer=(62,190),kalp=(149,1318,92),buhar=(742,1268),yildiz=0,flas=None)}[ad]   # logo=None: görselde gerçek logo zaten var
 a=cv2.imread(f'{D}kaynak/{ad}.png')
 if A.get('cocuk'):import cocuk;a=cocuk.hazirla()
 if ad=='berat':   # 'Rahmetin' kelimesinde silik çıkan a harfi
@@ -56,12 +58,23 @@ def yaprak(n,k):   # düşen begonvil yaprağı
 BY=None
 if A.get('bayrak'):   # büyük bayrak + direkteki küçük bayrak; portre (x>600) tamamen sabit
     b1=np.exp(-(((xx-190*S)/(290*S))**2+((yy-150*S)/(165*S))**2)*1.5)*np.clip((590*S-xx)/(120*S),0,1);b2=np.clip((xx-594*S)/(26*S),0,1)*np.exp(-(((xx-618*S)/(34*S))**4+((yy-1306*S)/(34*S))**4));BY=(b1,b2)
+KB=None
+if A.get('kalp'):   # kırmızı kalp atar: merkezden hafif büyüme
+    kx,ky,kr=[q*S for q in A['kalp']];KR=np.sqrt((xx-kx)**2+(yy-ky)**2)/kr;KB=np.clip((1.5-KR)/.55,0,1);KB=KB*KB*(3-2*KB)
+def atis(k):   # 25 karede bir çift atım
+    t=(k%25)/25;return np.exp(-((t-.18)/.07)**2)+.6*np.exp(-((t-.42)/.08)**2)
+def buhar(n,k):
+    X,Y=[q*S for q in A['buhar']];x0,x1,y0,y1=int(X-95),int(X+95),int(Y-235),int(Y+6);yk=(Y-yy[y0:y1,x0:x1])/235;xk=xx[y0:y1,x0:x1]-X;w=2*np.pi*k/250;o=0
+    for i in(-1,0,1):
+        c=i*26+18*yk*np.sin(yk*7-6*w+i*1.9)+9*np.sin(yk*4+3*w+i);s_=7+20*yk;o=o+np.exp(-((xk-c)/s_)**2)*(.55+.45*np.sin(yk*9-10*w+i*2.3))
+    o=o*np.clip(yk/.1,0,1)*np.clip(1-yk,0,1)**1.4*.55;o=np.clip(o,0,.6)[...,None];n[y0:y1,x0:x1]=n[y0:y1,x0:x1]*(1-o)+F([238,243,250])*o
 def kare(k):
     w_=2*np.pi*k/250;sn=np.sin;amp=(1.1+5.5*der)*md
     dx=amp*(sn(yy*.16/(1+der)+5*w_)+.6*sn(xx*.017+yy*.09-4*w_));dy=(.8+2.8*der)*md*sn(yy*.13/(1+der)+xx*.012+6*w_)
     dx=dx+dal*(5*sn(2*w_+yy*.004)+2*sn(5*w_+xx*.012));dy=dy+dal*(3*sn(2*w_+1+xx*.006)+1.4*sn(3*w_+yy*.01))
     if BY:
         b1,b2=BY;f1=xx*.0125+yy*.006-3*w_;f2=xx*.11-9*w_;dx=dx+b1*7*sn(f1+.8)+b2*1.2*sn(f2);dy=dy+b1*13*sn(f1)+b2*4.2*sn(f2)
+    if KB is not None:q=F(.075*atis(k))*KB;dx=(dx-(xx-F(kx))*q).astype(F);dy=(dy-(yy-F(ky))*q).astype(F)
     n=cv2.remap(B,xx+dx,yy+dy,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     if BY:n*=(1+b1*.17*np.cos(f1)+b2*.2*np.cos(f2))[...,None]
     pr=sn(yy*.27/(1+der*1.1)+sn(xx*.03+3*w_)*2+7*w_)*sn(xx*.06+yy*.2-4*w_);n+=(np.clip(pr,0,1)*md*par0)[...,None]*F([16,24,40])
@@ -69,6 +82,7 @@ def kare(k):
     n+=SI*(20*sn(6*w_+xx[...,None]*.05))+GU*(14+12*sn(2*w_))*F([.35,.75,1.1])
     for x,y_,z in yl:n[y_-4:y_+5,x-4:x+5]+=cp*(25+130*z)*(.5+.5*sn((2+int(z*5))*w_+z*40))
     if A.get('cocuk'):cocuk.ciz(n,k)
+    if A.get('buhar'):buhar(n,k)
     yaprak(n,k)
     if A['flas']:   # kamera simgesinden flaş
         X,Y=A['flas'][0]*S,A['flas'][1]*S
