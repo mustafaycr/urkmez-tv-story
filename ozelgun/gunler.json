@@ -1,0 +1,11 @@
+{
+"mirac":{"zaman":"2027-01-04 19:00","muzik":"kandil","tarih":"4 Ocak Pazartesi","buyuk":"Miraç\nKandili","alt":"Kandiliniz mübarek olsun","mesaj":"Dualarınızın kabul olduğu,\nhuzur dolu bir gece dileriz","renk":["#fff8dc","#ffd98a","#e9a94a"]},
+"gazeteciler":{"zaman":"2027-01-10 11:00","muzik":"haber","tarih":"10 Ocak Pazar","buyuk":"Çalışan\nGazeteciler\nGünü","alt":"Kutlu olsun","mesaj":"Haberin peşinde koşan\ntüm meslektaşlarımıza selam olsun","renk":["#ffffff","#ffffff","#e3efff"]},
+"berat":{"zaman":"2027-01-22 19:00","muzik":"kandil","tarih":"22 Ocak Cuma","buyuk":"Berat\nKandili","alt":"Kandiliniz mübarek olsun","mesaj":"Affın, bereketin ve huzurun\nhepimizi bulmasını dileriz","renk":["#ffffff","#eaf1ff","#b9cdf3"]},
+"ramazan":{"zaman":"2027-02-07 20:00","muzik":"kandil","tarih":"8 Şubat Pazartesi ilk oruç","buyuk":"Hoş geldin\nRamazan","alt":"Hayırlı Ramazanlar","mesaj":"Sofralarınız bereketli,\nevleriniz huzurlu olsun","renk":["#fff6cf","#ffd257","#f2a31c"]},
+"sevgililer":{"zaman":"2027-02-14 11:00","muzik":"sevgi","tarih":"14 Şubat Pazar","buyuk":"Sevgililer\nGünü","alt":"Kutlu olsun","mesaj":"Bugün sahilde el ele\nyürümenin tam günü","renk":["#ffffff","#ffeef2","#ffc4d2"],"hiza":"orta"},
+"kadir":{"zaman":"2027-03-05 19:00","muzik":"kandil","tarih":"5 Mart Cuma","buyuk":"Kadir\nGecesi","alt":"Geceniz mübarek olsun","mesaj":"Bin aydan hayırlı bu gecede\ndualarınız kabul olsun","renk":["#fffbe6","#f6e3a1","#d8b45a"]},
+"kadinlar":{"zaman":"2027-03-08 10:00","muzik":"sevgi","tarih":"8 Mart Pazartesi","buyuk":"Dünya\nKadınlar\nGünü","alt":"Kutlu olsun","mesaj":"Emeğiyle Ürkmez’i güzelleştiren\ntüm kadınlara teşekkürler","renk":["#ffffff","#fbf3ff","#e6cff7"]},
+"bayram":{"zaman":"2027-03-09 09:00","muzik":"bayram","tarih":"9, 10 ve 11 Mart","buyuk":"Ramazan\nBayramı","alt":"Bayramınız kutlu olsun","mesaj":"Sevdiklerinizle sağlıklı,\nneşeli bir bayram dileriz","renk":["#ffffff","#fff7d6","#ffd97a"],"hiza":"orta"},
+"canakkale":{"zaman":"2027-03-18 10:00","muzik":"saygi","tarih":"18 Mart 1915","buyuk":"Çanakkale\nGeçilmez","alt":"Saygı ve minnetle","mesaj":"18 Mart Çanakkale Zaferi ve\nŞehitleri Anma Günü","renk":["#ffffff","#ffffff","#e8e8ee"],"hiza":"orta"}
+}
