@@ -38,7 +38,7 @@ const not=o.durum=='firtina'?'Gök gürültülü sağanak bekleniyor, dikkatli o
 const N='#0b2350';
 const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P;font-weight:600;color:#fff}
 .sc{position:absolute;inset:0}.l{position:absolute;top:120px;left:64px;width:290px}
-.t{position:absolute;top:150px;right:64px;text-align:right}.t b{display:block;font-weight:800;font-size:50px;line-height:1.15}.t span{font-size:38px}
+.t{position:absolute;top:150px;right:64px;text-align:right}.t b{display:block;font-weight:800;font-size:50px;line-height:1.15}.t span{font-size:38px}.t p{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:27px;margin-top:10px;white-space:nowrap;opacity:.95}
 .d{position:absolute;top:290px;left:60px;font-weight:800;font-size:330px;line-height:1;letter-spacing:-14px;text-shadow:0 10px 40px #0b235033}
 .a{position:absolute;top:622px;left:68px;font-weight:800;font-size:${K[0].length>16?46:64}px;line-height:1.1;text-shadow:0 4px 20px #0b235055}
 .k{position:absolute;left:50px;right:50px;top:1150px;background:#fff;border-radius:48px;color:${N};box-shadow:0 24px 60px #0b235040;padding:34px 40px 30px}
@@ -52,7 +52,7 @@ const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}bod
 <path fill="${K[5]}" d="M0 1010C120 930 210 960 320 990S520 900 660 940 900 1000 1080 930V1120H0Z"/><path fill="${K[6]}" d="M0 1062C90 1000 200 1010 300 1046S420 1078 520 1080H0Z"/>
 <rect y=1076 width=1080 height=844 fill="url(#w)"/>${dalga(1112,am*.6,'#fff',.16)}${dalga(1150,am,'#fff',.14)}
 <path fill="#f1d9a4" d="M560 1300C700 1236 900 1216 1080 1210V1480C1066 1420 1040 1390 1000 1380H480Z"/>${palm}${dus}${ruz}</svg>
-<img class=l src="data:image/png;base64,${b64(D+'logo-beyaz.png')}"><div class=t><b>Ürkmez’de bugün</b><span>${tarih}</span></div>
+<img class=l src="data:image/png;base64,${b64(D+'logo-beyaz.png')}"><div class=t><b>Ürkmez’de bugün</b><span>${tarih}</span><p><svg viewBox="0 0 24 32" width=20 height=27><path fill="#ffc42e" fill-rule=evenodd d="M12 0C5.4 0 0 5.3 0 11.9 0 20.6 12 32 12 32s12-11.4 12-20.1C24 5.3 18.6 0 12 0Zm0 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>Ürkmez · Doğanbey · Gümüldür · Özdere</p></div>
 <div class=d>${o.enYuksek}°</div><div class=a>${K[0]}</div>
 <div class=k><div class=r><svg width=190 height=190 viewBox="0 0 190 190"><circle cx=95 cy=95 r=91 fill="#eaf4fc"/><g font-family=P font-weight=800 font-size=26 fill="#5c7189" text-anchor=middle><text x=95 y=34>K</text><text x=170 y=104>D</text><text x=95 y=175>G</text><text x=20 y=104>B</text></g><g transform="rotate(${(o.ruzgar.yon+180)%360} 95 95)"><path d="M95 42 122 88H105V146H85V88H68Z" fill="#0a84d0"/></g></svg>
 <div class=x><small>Rüzgâr · ${guc}</small><b>${yn[0]}</b><small>${yn[1]} esiyor</small></div><div class=v><small>en çok</small><b>${v}</b><em>km/sa</em></div></div>
