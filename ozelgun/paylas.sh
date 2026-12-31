@@ -24,3 +24,4 @@ git add "$Y"; git commit -qm "Özel gün hikayesi yayınlandı: $AD
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Pw4QpRbJTYSkxhcnH7yUJy"; git push -q origin HEAD:main
+facebook/hikaye.sh "$M" || echo "Facebook'a gidemedi, Instagram yayını tamam"

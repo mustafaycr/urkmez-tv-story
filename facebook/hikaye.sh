@@ -15,3 +15,7 @@ echo "yüklendi: $V"; [ "${2:-}" != --deneme ] || { echo "DENEME tamam, yayınla
 R=$(curl -sS -m 60 -X POST "$G/$P/video_stories" -d upload_phase=finish -d "video_id=$V") || true
 [ "$(echo "$R" | al success)" = True ] || dur "yayın cevabı belirsiz, tekrar denemeden /$P/stories listesine bak: ${R:0:400}"
 echo "$R" | al post_id > "$Y"; echo "FB YAYINLANDI $(cat "$Y")"
+( cd "$(dirname "$Y")"; git add "$(basename "$Y")"; git commit -q -m "Facebook: $(basename "$F")
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Pw4QpRbJTYSkxhcnH7yUJy"; git pull -q --rebase origin main; git push -q origin HEAD:main ) || echo "UYARI: kayıt depoya gönderilemedi"

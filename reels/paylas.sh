@@ -23,3 +23,4 @@ git add "$K/yayin"; git commit -q -m "Reels yayınlandı: $1
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Pw4QpRbJTYSkxhcnH7yUJy"; git push -q origin HEAD:main
+facebook/reels.sh "$K/video.mp4" "$K/aciklama.txt" || echo "Facebook'a gidemedi, Instagram yayını tamam"

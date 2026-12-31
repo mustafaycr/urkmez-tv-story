@@ -33,3 +33,4 @@ B=$(( $(date -d 08:30 +%s) - $(date +%s) )); [ $B -gt 0 ] && [ $B -le 540 ] && s
 P=$(curl -sS -m 60 -X POST "$G/$IG/media_publish" --data-urlencode "creation_id=$K" | tee "$T/p" | al id)
 [ -n "$P" ] || dur "yayın cevabı belirsiz, tekrar denemeden /stories listesine bak: $(cat "$T/p")"
 echo "$P" > "$Y"; kaydet "Hava hikayesi yayınlandı $GUN"; echo "YAYINLANDI $(curl -sS -m 30 "$G/$P?fields=permalink" | al permalink)"
+if [ -e "$M" ]; then facebook/hikaye.sh "$M" || echo "Facebook'a gidemedi, Instagram yayını tamam"; else echo "Facebook: video yok, atlandı"; fi
