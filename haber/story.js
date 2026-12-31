@@ -1,6 +1,6 @@
 // node story.js girdi.json cikti.png  (1080x1920 haber hikâyesi)
 // girdi: {foto, konum:"50% 60%", ust:"KAYIP KEDİ", alt:"ARANIYOR!", yer, cagri}
-// foto:"VIDEO" yazılırsa ortası (y 440-1750) saydam kalır, video-yap.sh oraya videoyu koyar. not: köşede küçük yazı
+// foto:"VIDEO" yazılırsa arka plan (y 0-1750) saydam kalır, video-yap.sh oraya videoyu koyar. not: köşede küçük yazı
 // ust ve alt BÜYÜK harfle, Türkçe yazılır (fırça yazıda küçük ı yok). foto bir JPEG/PNG yolu.
 const {chromium}=require('playwright'),fs=require('fs');const D=__dirname+'/';
 const o=JSON.parse(fs.readFileSync(process.argv[2])),V=o.foto=='VIDEO',b64=p=>fs.readFileSync(p).toString('base64');
@@ -15,15 +15,15 @@ const nokta={'İ':['I','<svg viewBox="0 0 30 30" style="width:.17em;left:.17em;t
 const firca=t=>e(t).replace(/[İĞŞ]/g,c=>`<i>${nokta[c][0]}${nokta[c][1]}</i>`);
 const N='#0b2350',M='#0a84d0',mime=/png$/i.test(o.foto)?'png':'jpeg';
 const ray=t=>`<svg width=70 height=110 viewBox="0 0 70 110" style="flex:none"><g stroke="#ffc42e" stroke-width=10 stroke-linecap=round transform="${t}"><path d="M12 14 58 34M6 56H56M12 98 58 78"/></g></svg>`;
-const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent}.b{position:absolute;top:0;left:0;right:0;height:440px;background:linear-gradient(#cfeaff,#f7fcff)}
+const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent}.b{position:absolute;top:0;left:0;right:0;height:640px;background:radial-gradient(ellipse 780px 600px at 50% 0,#eef8ffd6 0,#eef8ffd1 62%,#eef8ff9c 78%,#eef8ff47 90%,#eef8ff00 100%)}
 .l{position:absolute;top:84px;left:50%;transform:translateX(-50%);width:270px}
 .h{position:absolute;top:206px;left:0;right:0;height:84px;display:flex;align-items:center;justify-content:center;color:${N}}.h span{font:800 76px/1 P;letter-spacing:-1px;white-space:nowrap}
 .s{position:absolute;top:286px;left:0;right:0;height:140px;display:flex;align-items:center;justify-content:center;gap:34px;color:${M}}.s span{font:400 102px/1.4 K;white-space:nowrap}
 .s i{position:relative;font-style:normal}.s i svg{position:absolute;fill:currentColor;overflow:visible}
-.f{position:absolute;top:440px;left:0;width:1080px;height:1310px;${V?'':`background:url(data:image/${mime};base64,${b64(o.foto)}) ${e(o.konum||'center')}/cover #fff`}}.n{position:absolute;top:462px;right:28px;font:600 28px/1 P;color:#fff;background:#0b2350a6;border-radius:30px;padding:13px 22px}
+.f{position:absolute;top:0;left:0;width:1080px;height:1750px;${V?'':`background:url(data:image/${mime};base64,${b64(o.foto)}) ${e(o.konum||'center')}/cover #fff`}}.n{position:absolute;top:566px;right:28px;font:600 28px/1 P;color:#fff;background:#0b2350a6;border-radius:30px;padding:13px 22px}
 .p{position:absolute;top:1606px;left:0;right:0;display:flex;justify-content:center}.p div{background:${N};color:#fff;border-radius:60px;padding:17px 38px 17px 30px;display:flex;gap:20px;align-items:center}.p span{font:600 38px/1 P;white-space:nowrap}
 .d{position:absolute;bottom:0;left:0}.c{position:absolute;top:1796px;left:60px;right:60px;height:58px;display:flex;align-items:center;justify-content:center;color:#fff}.c span{font:600 42px/1.3 P;white-space:nowrap}</style>
-<div class=b></div><div class=f></div>${o.not?`<div class=n>${e(o.not)}</div>`:''}<img class=l src="data:image/png;base64,${b64(D+'logo.png')}"><div class=h><span data-w=940>${e(o.ust)}</span></div>
+<div class=f></div><div class=b></div>${o.not?`<div class=n>${e(o.not)}</div>`:''}<img class=l src="data:image/png;base64,${b64(D+'logo.png')}"><div class=h><span data-w=940>${e(o.ust)}</span></div>
 <div class=s>${ray('')}<span data-w=740>${firca(o.alt)}</span>${ray('matrix(-1 0 0 1 70 0)')}</div>
 <svg class=d width=1080 height=235 viewBox="0 0 1080 235"><path fill="#8fd0f7" d="M0 60C260 0 420 100 700 52S980 20 1080 40V235H0Z"/><path fill="${M}" d="M0 94C240 40 460 134 720 88S1000 62 1080 82V235H0Z"/></svg>
 ${o.yer?`<div class=p><div><svg viewBox="0 0 24 32" width=27 height=36><path fill="#ffc42e" d="M12 0C5.4 0 0 5.3 0 11.9 0 20.6 12 32 12 32s12-11.4 12-20.1C24 5.3 18.6 0 12 0Zm0 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg><span data-w=740>${e(o.yer)}</span></div></div>`:''}<div class=c><span data-w=940>${e(o.cagri)}</span></div>`;
