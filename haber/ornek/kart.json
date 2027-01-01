@@ -1,0 +1,24 @@
+{
+ "foto": "FOTO/payamli.png",
+ "konum": "50% 88%",
+ "baslik": "Payamlı’daki kafe|*kiraya mı çıkıyor?*",
+ "satir": [
+  [
+   "ne",
+   "Ne görüşülecek?",
+   "10 yıla kadar kiralanması"
+  ],
+  [
+   "gun",
+   "Ne zaman?",
+   "5 Ocak Salı, 15.00"
+  ],
+  [
+   "yer",
+   "Nerede?",
+   "5820 Sokak No: 27"
+  ]
+ ],
+ "cagri": "Karar belediye meclisinde verilecek",
+ "kalip": "kart"
+}

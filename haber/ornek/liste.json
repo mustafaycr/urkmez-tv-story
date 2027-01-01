@@ -1,0 +1,26 @@
+{
+ "foto": "FOTO/yol.png",
+ "konum": "50% 52%",
+ "baslik": "Bugün Ürkmez’de",
+ "tarih": "1 Ocak 2027, Cuma",
+ "satir": [
+  [
+   "Yarın sağanak geliyor",
+   "Cumartesi 08.00’de başlıyor"
+  ],
+  [
+   "Çeşme otoyolu 68 TL oldu",
+   "Otomobil, Güzelbahçe - Çeşme arası"
+  ],
+  [
+   "Nöbetçi: Çağla Eczanesi",
+   "0232 742 20 00"
+  ],
+  [
+   "Barajımız %63 dolu",
+   "Geçen yıl bu zaman %7 idi"
+  ]
+ ],
+ "cagri": "Her akşam günün özeti burada",
+ "kalip": "liste"
+}
