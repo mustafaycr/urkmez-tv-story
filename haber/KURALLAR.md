@@ -15,3 +15,4 @@ Görev metniyle çelişirse bu dosya geçerlidir.
 - Çekimden video: `haber/video-yap.sh ust.png cekim.mp4 cikti.mp4 [sn] [kaydırma] [muzik]`.
 - Okeyden sonra yayın: videoyu `ozelgun/hazir/haber-YYYY-AA-GG-konu.mp4` yap, commit ve push et, `ozelgun/paylas.sh haber-YYYY-AA-GG-konu "YYYY-AA-GG SS:DD"`. Instagram ve Facebook'ta birlikte çıkar.
 - Meteoroloji uyarısı: `https://servis.mgm.gov.tr/web/meteoalarm/today` ve `/tomorrow`, `Origin: https://www.mgm.gov.tr` başlığıyla. Seferihisar 93524, Menderes 93502. Saatler UTC.
+- Su kesintisi: `python3 haber/su.py` İZSU'nun anlık arıza listesini okur (Seferihisar ve Menderes). Yalnız Ürkmez, Doğanbey, Payamlı, Mersinalanı, Gümüldür, Özdere ilgilendirir; Akarca, Kavakdere, merkez haber değil. "OKUNAMADI" derse "kesinti yok" deme. Arıza kesintisi birkaç saat sürer: okey gelince yayından hemen önce tekrar bak, bittiyse paylaşma.
