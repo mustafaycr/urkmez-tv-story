@@ -39,14 +39,14 @@ const m=adr.match(/^(.*?MAH\.) (.*)$/);return [...(m?[m[1],m[2]]:[adr]).map(basl
 const sat=adres(x.Adres,`${baslik(yer)}, ${yer==='ÜRKMEZ'?'Seferihisar':'Menderes'} / İzmir`);
 const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const b64=f=>fs.readFileSync(path.join(__dirname,f)).toString('base64');
-const font=[400,600,700,800].flatMap(w=>[['latin','U+0000-00FF,U+2000-206F'],['latin-ext','U+0100-02AF,U+1E00-1EFF']].map(([s,r])=>`@font-face{font-family:N;font-weight:${w};src:url(data:font/woff2;base64,${b64(`fonts/noto-sans-${s}-${w}-normal.woff2`)});unicode-range:${r}}`)).join('');
+const font=[600,800].flatMap(w=>[['latin','U+0000-00FF,U+0131,U+2000-206F'],['latin-ext','U+0100-0130,U+0132-02AF,U+1E00-1EFF']].map(([t,r])=>`@font-face{font-family:N;font-weight:${w};src:url(data:font/woff2;base64,${b64(`haber/font/poppins-${t}-${w}-normal.woff2`)});unicode-range:${r}}`)).join('');
 // Seferihisar'da yalnız 0232 743 ile başlayan numara güvenilir; değilse adres yazılır
 const telVar=s=>/^0232743\d{4}$/.test(s.Telefon);
 const sefBilgi=s=>/^0232743\d{4}$/.test(s.Telefon)?tel(s.Telefon):e(baslik(s.Adres.trim()));
 if(!sef.length||sef.length>2)dur(`Seferihisar'da ${sef.length} nöbetçi görünüyor`);
 const B='color:#fff;';
 const saat=`<div style="position:absolute;left:556px;top:1296px;width:2px;height:78px;background:#c9ccd3"></div>
-<div class=x style="left:574px;top:1291px;font:700 21px N;color:#0d1b34">GEÇERLİLİK</div><div style="left:574px;top:1317px;font:700 26px N;color:#b90a10" class="x fit" data-w=172>${yarinYazi}</div><div class=x style="left:574px;top:1352px;font:700 18px N;color:#0d1b34">saat 08:30'a kadar</div>`;
+<div class=x style="left:574px;top:1291px;font:700 21px N;color:#0d1b34">GEÇERLİLİK</div><div style="left:574px;top:1317px;font:700 26px N;color:#b90a10" class="x fit" data-w=172>${yarinYazi}</div><div class=x style="left:574px;top:1352px;font:600 17px N;color:#0d1b34">saat 08:30'a kadar</div>`;
 const kutu=l=>`${saat}<div style="position:absolute;left:91px;top:1400px;width:670px;height:258px;box-sizing:border-box;border:5px solid #fff;border-radius:34px 34px 134px 34px;background:#0d1b34"></div>
 <div style="position:absolute;left:126px;top:1474px;width:108px;height:108px;border-radius:50%;background:#fff"></div>
 <svg style="position:absolute;left:153px;top:1492px" width=54 height=72 viewBox="0 0 36 48"><path fill="#0d1b34" fill-rule="evenodd" d="M18 0C8 0 0 8 0 18c0 13 18 30 18 30s18-17 18-30C36 8 28 0 18 0zm0 11a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/></svg>
@@ -54,13 +54,13 @@ const kutu=l=>`${saat}<div style="position:absolute;left:91px;top:1400px;width:6
 ?`<div class="x fit" data-w=475 style="left:256px;top:1457px;font:800 42px N;${B}">${e(ad(l[0].Adi))} ECZANESİ</div><div class="x fit" data-w=460 style="left:256px;top:1519px;font:600 23px N;${B}">${e(adres(l[0].Adres,'').filter(Boolean).join(' '))}</div><div class="x fit" data-w=400 style="left:256px;top:1558px;font:800 ${telVar(l[0])?42:28}px N;${B}">${telVar(l[0])?tel(l[0].Telefon):'Seferihisar / İzmir'}</div>`
 :l.slice(0,2).map((s,i)=>`<div class="x fit" data-w=${i?430:470} style="left:256px;top:${1460+i*90}px;font:800 32px N;${B}">${e(ad(s.Adi))} ECZANESİ</div><div class="x fit" data-w=${i?390:460} style="left:256px;top:${1499+i*90}px;font:700 30px N;${B}">${sefBilgi(s)}</div>`).join('')}`;
 const sayfa=(sablon,yer,isim,sat,telefon,alt)=>`<!doctype html><html lang=tr><meta charset=utf-8><style>${font}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:url(data:image/png;base64,${b64(sablon)})}
-#k{position:absolute;width:941px;height:1672px;transform-origin:0 0;transform:scale(${1080/941},${1920/1672})}.x{position:absolute;white-space:nowrap;line-height:1.3!important;transform-origin:0 50%}
+#k{position:absolute;width:941px;height:1672px;transform-origin:0 0;transform:scale(${1080/941},${1920/1672})}.x{position:absolute;white-space:nowrap;line-height:1.3!important;word-spacing:.09em;transform-origin:0 50%}
 .r{color:#fff;line-height:1!important}</style><body><div id=k>
 <div class="x r fit" data-w=440 style="left:392px;top:624px;font:700 46px N">${yer}</div>
 <div class="x r fit" data-w=440 style="left:390px;top:690px;font:800 92px N">${e(isim)}</div>
 <div class="x r" style="left:392px;top:801px;font:700 64px N">ECZANESİ</div>
 ${sat.map((s,i)=>`<div class="x fit" data-w=${i==2?470:485} style="left:256px;top:${1165+i*31}px;font:600 22.5px N;color:#0d1b34">${e(s)}</div>`).join('')}
-<div class=x style="left:255px;top:1331px;font:700 41px N;color:#b90a10">${telefon}</div>
+<div class="x fit" data-w=282 style="left:255px;top:1331px;font:700 41px N;color:#b90a10">${telefon}</div>
 ${alt}</div></body></html>`;
 const isler=[[out,sayfa('sablon.png',yer,isim,sat,tel(x.Telefon),kutu(sef))]];
 (async()=>{const br=await chromium.launch();
