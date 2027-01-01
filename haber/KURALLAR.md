@@ -37,3 +37,4 @@ Görev metniyle çelişirse bu dosya geçerlidir.
 ## Düzenli tanıtım hikâyeleri (kullanıcı 1.1.2027 okeyledi)
 - 21:00: ihbar (kırmızı) Salı-Perşembe-Cumartesi, reklam (mavi) Çarşamba-Pazar. `tanitim/paylas.sh ihbar|reklam "TARİH 21:00"`. Görseller `tanitim/`. Haberleri 21:00'e koyma.
 - FACEBOOK GÖRÜNÜRLÜĞÜ (1.1.2027): uygulama 23:45'e kadar yayınlanmamış moddaydı, API'den atılanları yabancılar göremiyordu. Uygulama "Yayınla"ndı, düzeldi. Facebook'a reels ya da gönderi attıktan sonra yalnız API cevabına güvenme: adresi girişsiz tarayıcı gibi aç, sayfada `og:title` var mı bak; yoksa kullanıcıya bildir.
+- Meclis haberlerinde neyin kesin, neyin bekleyen olduğu ilk bakışta anlaşılsın (kullanıcı 1.1.2027: "onaylandı mı, görüşülecek mi anlayamıyorum"). Karar çıkmadıysa başlıkta da belli olsun.
