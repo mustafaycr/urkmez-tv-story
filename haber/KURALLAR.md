@@ -33,3 +33,6 @@ Görev metniyle çelişirse bu dosya geçerlidir.
 - Gönderide ve yeni haberde, "hemen çıkalım" dense bile önce görsel ve açıklama yazısı kullanıcıya gösterilir; okuyup okey verince yayınlanır (1.1.2027).
 - Yerleşimi farklı kalıplar: `node haber/kalip.js girdi.json cikti.png|cikti.mp4 [muzik.m4a]`, örnek girdiler `haber/ornek/`. gazete: satış/ihale, tv: uyarı/son dakika, rakam: zam/fiyat, foto: güzel haber, kart: toplantı/duyuru, takvim: etkinlik/son gün, liste: günün özeti, dergi: video duyurusu, kesinti: su/elektrik. `gonderi:true` tv ve gazetede 1080x1350 gönderi yapar. Acı haber hep story.js tur:aci. Logonun arkasına beyaz kutu koyma.
 - Mesajla haber/video gönderene "isminizi yazalım mı?" diye SORMA, isim konusunu hiç açma; kendisi isterse konuş (kullanıcı, 1.1.2027). Yalnız teşekkür et, yer ve saat sor. Yayında "takipçimiz" yeter.
+
+## Düzenli tanıtım hikâyeleri (kullanıcı 1.1.2027 okeyledi)
+- 21:00: ihbar (kırmızı) Salı-Perşembe-Cumartesi, reklam (mavi) Çarşamba-Pazar. `tanitim/paylas.sh ihbar|reklam "TARİH 21:00"`. Görseller `tanitim/`. Haberleri 21:00'e koyma.
