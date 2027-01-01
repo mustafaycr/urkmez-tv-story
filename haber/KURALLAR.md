@@ -27,3 +27,5 @@ Görev metniyle çelişirse bu dosya geçerlidir.
 - Siteler: `python3 -I haber/siteler.py` Seferihisar Belediyesi, Medya Ege (Ürkmez), Egede Son Söz (Seferihisar, Menderes), Ege Telgraf, Yeni Bakış, Haber Ekspres başlıklarını verir. Sonra haberin sayfasını aç, tarihini oku.
 - Belediye resmî: https://www.seferihisar.bel.tr/kararlar (meclis gündemi ve kararları; PDF taranmış, `pdftoppm` ile resme çevirip oku), /duyurular, /ihaleler. Meclis gündemindeki konu "görüşülecek" diye yazılır, karar çıkmadan "yapılacak" denmez.
 - Kesinti: `haber/su.py`. Elektrik: GDZ'nin listesini her gün Haber Ekspres yayınlıyor.
+- Güçlü ve sağlam haber akışa gönderi (post) olarak da hazırlanır (kullanıcı 1.1.2027): `node haber/post.js girdi.json cikti.jpg`. Ücretsiz arşiv fotoğrafında `foto_ad` alanına çekenin adı yazılır.
+- Ağ erişimi 1.1.2027'de tamamen açıldı, site için izin kartı çıkarma.
