@@ -22,7 +22,7 @@ Görev metniyle çelişirse bu dosya geçerlidir.
   Kaynaklar: otoyol https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/Otoyollar/UcretlerYeni.aspx (İzmir-Çeşme PDF'i); akaryakıt https://www.aytemiz.com.tr/akaryakit-fiyatlari/motorin-fiyatlari/izmir-motorin-fiyati (Seferihisar satırı) ve haberturk.com.
 - Haberleri gün içine yay: aralarında en az 1,5 saat olsun, hava durumu 08:30 ve eczane 18:30 ile çakışmasın, günde en çok 3.
 
-## Kaynak listesi (her gün 16:23'te hepsine bak)
+## Kaynak listesi (16:23'te hepsine; 08:23 ve 20:23'te yalnız ana 5 sayfa, MGM, su.py, siteler.py)
 - Instagram (business_discovery): seferihisarbel, olusumhaber, menderesanlik, urkmez_bengiler_mah_muhtarligi, payamli_mahallesi_muhtarligi; 1.1.2027'de eklenenler: izmirhaber, menderesbel, mendereskaymakamligi, menderesgundem, egetelgraf, izmirbuyuksehirbelediyesi, eshotgm, izmirobm (orman), izmiritfaiyesi, izmirtarim, seferikeci. Yeni eklenenlerde yalnız bölge adı geçen ya da herkesi etkileyen paylaşıma bak; ziyaret, kutlama, siyaset alma.
 - Siteler: `python3 -I haber/siteler.py` Seferihisar Belediyesi, Medya Ege (Ürkmez), Egede Son Söz (Seferihisar, Menderes), Ege Telgraf, Yeni Bakış, Haber Ekspres başlıklarını verir. Sonra haberin sayfasını aç, tarihini oku.
 - Belediye resmî: https://www.seferihisar.bel.tr/kararlar (meclis gündemi ve kararları; PDF taranmış, `pdftoppm` ile resme çevirip oku), /duyurular, /ihaleler. Meclis gündemindeki konu "görüşülecek" diye yazılır, karar çıkmadan "yapılacak" denmez.
