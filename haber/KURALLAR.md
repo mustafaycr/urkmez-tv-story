@@ -6,7 +6,7 @@ Görev metniyle çelişirse bu dosya geçerlidir.
 - Görsel haberi anlatmalı. Her sabahki hava durumu drone çekimi (`hava/cekim/urkmez-1.mp4`) haberde kullanılmaz. Belli bir yerin haberinde o yerin gerçek fotoğrafı ya da sahibinin kendi çekimi gerekir. Genel bir uyarıda (yağmur gibi) gerçekçi üretilmiş görsel olabilir; okey isterken yapay zekâ görseli olduğu söylenir. Çizim ve harita yok.
 - Hikâyeye kaynak yazısı gerekmez, kaynak okey istenirken söylenir. Çekim tarihi yazılabilir; "arşiv", "efekt", "temsilî" gibi bir not gerekiyorsa önce sorulur.
 - Kesinti haberi yalnız gerçekten kesinti varsa yapılır.
-- Müzik türe göre seçilir (`muzik/`): `haber-uyari` fırtına, sel, kesinti; `haber-haber` günlük haber; `haber-guzel` iyi haber; `haber-aci` kayıp, vefat, üzücü haber; `haber-davet` etkinlik, şenlik. Son ikisi okeylenmeden kullanılmaz; dosya depoda yoksa henüz okeylenmemiştir.
+- Müzik türe göre seçilir (`muzik/`): `haber-uyari` fırtına, sel, kesinti; `haber-haber` günlük haber; `haber-guzel` iyi haber; `haber-aci` kayıp, vefat, üzücü haber; `haber-davet` etkinlik, şenlik. Beşi de 1.1.2027'de okeylendi.
 - Yayın her zaman açık okey ister.
 
 ## Araçlar
