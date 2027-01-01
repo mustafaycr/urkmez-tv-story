@@ -16,7 +16,7 @@ const nokta={'İ':['I','<svg viewBox="0 0 30 30" style="width:.17em;left:.17em;t
 const firca=t=>e(t).replace(/[İĞŞ]/g,c=>`<i>${nokta[c][0]}${nokta[c][1]}</i>`);
 const N='#0b2350',M='#0a84d0',mime=/png$/i.test(o.foto)?'png':'jpeg';
 const ray=t=>`<svg width=70 height=110 viewBox="0 0 70 110" style="flex:none"><g stroke="#ffc42e" stroke-width=10 stroke-linecap=round transform="${t}"><path d="M12 14 58 34M6 56H56M12 98 58 78"/></g></svg>`;
-const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:transparent}.b{position:absolute;top:0;left:0;right:0;height:500px;background:radial-gradient(ellipse 820px 480px at 50% 0,#eef8ffd6 0,#eef8ffd1 62%,#eef8ff9c 78%,#eef8ff47 90%,#eef8ff00 100%)}
+const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:transparent}.b{position:absolute;top:0;left:0;right:0;height:500px;background:linear-gradient(#eef8ffde 0,#eef8ffd4 48%,#eef8ffa6 66%,#eef8ff5c 82%,#eef8ff1f 93%,#eef8ff00 100%)}
 .l{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:230px}
 .h{position:absolute;top:140px;left:0;right:0;height:84px;display:flex;align-items:center;justify-content:center;color:${N}}.h span{font:800 76px/1 P;letter-spacing:-1px;white-space:nowrap}
 .s{position:absolute;top:216px;left:0;right:0;height:140px;display:flex;align-items:center;justify-content:center;gap:34px;color:${M}}.s span{font:400 102px/1.4 K;white-space:nowrap}

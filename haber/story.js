@@ -22,7 +22,7 @@ aci:{N:'#23262b',M:'#4a5059',B:'#f1f1f0',K:'#f4f3f0',KY:'#23262b',I:'#c9ccd1',W:
 davet:{N:'#3b0f45',M:'#c2256f',B:'#fff2f6',K:'#c2256f',KY:'#fff',I:'#ffb43a',W:'#ffb43a',A:'ETKİNLİK',C:'#c2256f',CY:'#fff'}}[o.tur||'haber'];
 const ACI=o.tur=='aci',N=R.N,M=R.M,mime=/png$/i.test(o.foto)?'png':'jpeg';
 const ray=t=>`<svg width=70 height=110 viewBox="0 0 70 110" style="flex:none"><g stroke="${R.I}" stroke-width=10 stroke-linecap=round transform="${t}"><path d="M12 14 58 34M6 56H56M12 98 58 78"/></g></svg>`;
-const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent}.b{position:absolute;top:0;left:0;right:0;height:640px;background:radial-gradient(ellipse 780px 600px at 50% 0,${R.B}d6 0,${R.B}d1 62%,${R.B}9c 78%,${R.B}47 90%,${R.B}00 100%)}
+const html=`<meta charset=utf-8><style>${ff}*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:transparent}.b{position:absolute;top:0;left:0;right:0;height:640px;background:linear-gradient(${R.B}de 0,${R.B}d4 48%,${R.B}a6 66%,${R.B}5c 82%,${R.B}1f 93%,${R.B}00 100%)}
 .l{position:absolute;top:84px;left:50%;transform:translateX(-50%);width:270px}
 .h{position:absolute;top:206px;left:0;right:0;height:84px;display:flex;align-items:center;justify-content:center;color:${N}}.h span{font:800 76px/1 P;letter-spacing:-1px;white-space:nowrap}
 .s{position:absolute;top:286px;left:0;right:0;height:140px;display:flex;align-items:center;justify-content:center;gap:34px;color:${M}}.s span{font:400 102px/1.4 K;white-space:nowrap}
