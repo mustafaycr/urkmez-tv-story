@@ -29,3 +29,4 @@ Görev metniyle çelişirse bu dosya geçerlidir.
 - Kesinti: `haber/su.py`. Elektrik: GDZ'nin listesini her gün Haber Ekspres yayınlıyor.
 - Güçlü ve sağlam haber akışa gönderi (post) olarak da hazırlanır (kullanıcı 1.1.2027): `node haber/post.js girdi.json cikti.jpg`. Ücretsiz arşiv fotoğrafında `foto_ad` alanına çekenin adı yazılır.
 - Ağ erişimi 1.1.2027'de tamamen açıldı, site için izin kartı çıkarma.
+- Hikâye tasarımı haberin türüne göre değişir (kullanıcı 1.1.2027 okeyledi): girdide `tur`: uyari, haber, guzel, aci, davet. Müzik de aynı tür.
